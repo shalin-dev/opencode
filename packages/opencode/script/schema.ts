@@ -8,7 +8,7 @@ import { Schema } from "effect"
 type JsonSchema = Record<string, unknown>
 const MODEL_REF = "https://models.dev/model-schema.json#/$defs/Model"
 
-function generate(schema: z.ZodType) {
+function generateTui(schema: z.ZodType) {
   const result = z.toJSONSchema(schema, {
     io: "input", // Generate input shape (treats optional().default() as not required)
     /**
@@ -43,7 +43,7 @@ function generate(schema: z.ZodType) {
           .trim()
       }
     },
-  }) as JsonSchema
+  })
 
   return withJsonc(result)
 }
@@ -158,5 +158,5 @@ await Bun.write(configFile, JSON.stringify(generateEffect(Config.Info), null, 2)
 
 if (tuiFile) {
   console.log(tuiFile)
-  await Bun.write(tuiFile, JSON.stringify(generate(TuiConfig.JsonSchemaInfo), null, 2))
+  await Bun.write(tuiFile, JSON.stringify(generateTui(TuiConfig.JsonSchemaInfo), null, 2))
 }
